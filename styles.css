@@ -300,7 +300,6 @@ footer { background: var(--surface-high); padding: 38px max(24px, calc((100% - 1
 .accreditation-validity { margin: 20px 0 0; color: var(--on-tertiary-container) !important; background: var(--tertiary-container); padding: 9px 16px; border-radius: 16px; display: inline-block; }
 .accreditation-document { background: var(--card); border: 1px solid var(--outline); padding: 24px; border-radius: 24px; display: flex; flex-direction: column; align-items: flex-start; gap: 8px; min-width: 0; }
 .accreditation-document h3, .accreditation-document p { margin: 0; }
-.accreditation-document .button { margin-top: 8px; }
 @media (max-width: 1450px) { .header-partner { display: none; } }
 @media (max-width: 1150px) {
   .header { gap: 10px; }
@@ -308,4 +307,25 @@ footer { background: var(--surface-high); padding: 38px max(24px, calc((100% - 1
   .header nav { display: none; position: absolute; top: calc(100% + 8px); right: 24px; width: min(320px, calc(100vw - 48px)); background: var(--card); border: 1px solid var(--outline); border-radius: 24px; padding: 12px; box-shadow: 0 6px 22px #0002; flex-direction: column; align-items: stretch; max-height: calc(100vh - 105px); overflow-y: auto; }
   .header nav.open { display: flex; }
 }
-@media (max-width: 650px) { .accreditation-card { grid-template-columns: 1fr; } .accreditation-document .button, .accreditation-document .arrow-link { width: 100%; } }
+@media (max-width: 650px) { .accreditation-card { grid-template-columns: 1fr; } }
+
+/* Certificate image viewer */
+.certificate-thumbnail {
+  display: grid; gap: 10px; width: 100%; padding: 0; margin-top: 6px;
+  background: transparent; color: var(--primary); border: 0; text-align: center;
+  font-size: 14px; font-weight: 500; cursor: zoom-in;
+}
+.certificate-thumbnail img { width: 100%; height: auto; border: 1px solid var(--outline); border-radius: 12px; box-shadow: 0 2px 8px #0002; }
+.certificate-thumbnail:hover img { box-shadow: 0 4px 12px #0003; }
+.certificate-dialog {
+  border: 0; background: transparent; padding: 0;
+  max-width: calc(100vw - 32px); max-height: calc(100dvh - 32px); overflow: visible;
+}
+.certificate-dialog::backdrop { background: rgba(8, 16, 24, .78); }
+.certificate-dialog img { display: block; width: auto; height: auto; max-width: min(1100px, calc(100vw - 48px)); max-height: calc(100dvh - 100px); object-fit: contain; border-radius: 6px; box-shadow: 0 16px 48px #0006; }
+.certificate-close {
+  position: absolute; right: 0; top: -48px; width: 40px; height: 40px;
+  border: 1px solid #ffffff80; border-radius: 50%; background: #172936;
+  color: white; font-size: 30px; line-height: 1; display: grid; place-items: center;
+}
+body:has(.certificate-dialog[open]) { overflow: hidden; }

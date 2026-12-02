@@ -66,3 +66,13 @@ if (campusVideo && !window.matchMedia('(prefers-reduced-motion: reduce)').matche
   campusVideo.muted = true;
   campusVideo.play().catch(() => { /* Native controls remain available. */ });
 }
+
+const certificateOpen = document.querySelector('#certificateOpen');
+const certificateDialog = document.querySelector('#certificateDialog');
+const certificateClose = document.querySelector('#certificateClose');
+certificateOpen.addEventListener('click', () => certificateDialog.showModal());
+certificateClose.addEventListener('click', () => certificateDialog.close());
+certificateDialog.addEventListener('click', event => {
+  if (event.target === certificateDialog) certificateDialog.close();
+});
+certificateDialog.addEventListener('close', () => certificateOpen.focus());

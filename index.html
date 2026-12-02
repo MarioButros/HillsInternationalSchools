@@ -14,8 +14,8 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;600;700&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="styles.css?v=material3-accreditation-1" />
-  <script defer src="script.js?v=material3-video-1"></script>
+  <link rel="stylesheet" href="styles.css?v=material3-accreditation-2" />
+  <script defer src="script.js?v=material3-accreditation-2"></script>
 </head>
 <body>
   <a href="#main" class="skip-link">Skip to main content</a>
@@ -71,8 +71,10 @@
           <span class="tag">OFFICIAL CERTIFICATE</span>
           <h3>Certificate of Accreditation</h3>
           <p>Egypt Hills International School</p>
-          <a class="button button-gold" href="assets/cognia-accreditation-certificate.pdf" target="_blank" rel="noopener noreferrer">View certificate (PDF) ↗</a>
-          <a class="arrow-link" href="assets/cognia-accreditation-certificate.pdf" download>Download certificate ↓</a>
+          <button class="certificate-thumbnail" id="certificateOpen" type="button" aria-label="Enlarge Cognia accreditation certificate" aria-haspopup="dialog">
+            <img src="assets/cognia-accreditation-certificate.png" width="1800" height="1166" alt="Cognia Certificate of Accreditation for Egypt Hills International School" loading="lazy" draggable="false" />
+            <span>Click to enlarge ↗</span>
+          </button>
         </div>
       </div>
     </section>
@@ -186,6 +188,10 @@
       </div>
     </section>
   </main>
+  <dialog class="certificate-dialog" id="certificateDialog" aria-label="Cognia Certificate of Accreditation">
+    <button class="certificate-close" id="certificateClose" type="button" aria-label="Close certificate" autofocus>×</button>
+    <img src="assets/cognia-accreditation-certificate.png" width="1800" height="1166" alt="Official Cognia Certificate of Accreditation for Egypt Hills International School, valid through June 30, 2032" loading="lazy" draggable="false" />
+  </dialog>
   
   <!-- UPDATED FOOTER WITH PHONE NUMBERS AND FACEBOOK -->
   <footer>
