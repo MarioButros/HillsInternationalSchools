@@ -292,3 +292,20 @@ footer { background: var(--surface-high); padding: 38px max(24px, calc((100% - 1
 @media (min-width: 1261px) and (max-width: 1400px) { .header { gap: 14px; } .header nav { gap: 0; } .header nav a { padding-inline: 10px; } }
 @media (min-width: 1001px) and (max-width: 1150px) { .header nav { gap: 0; } .header nav a { padding-inline: 10px; } }
 @media (max-width: 800px) { .tuition-grid { grid-template-columns: 1fr; } .tuition-price { font-size: 44px; } .tuition-footer { align-items: stretch; flex-direction: column; } }
+
+/* Cognia accreditation */
+.accreditation-section { padding-top: 0; }
+.accreditation-card { display: grid; grid-template-columns: 1.2fr .8fr; align-items: center; gap: 28px; padding: clamp(24px, 4vw, 48px); background: var(--surface-low); border: 1px solid var(--outline); border-radius: 32px; }
+.accreditation-card p { color: var(--muted); }
+.accreditation-validity { margin: 20px 0 0; color: var(--on-tertiary-container) !important; background: var(--tertiary-container); padding: 9px 16px; border-radius: 16px; display: inline-block; }
+.accreditation-document { background: var(--card); border: 1px solid var(--outline); padding: 24px; border-radius: 24px; display: flex; flex-direction: column; align-items: flex-start; gap: 8px; min-width: 0; }
+.accreditation-document h3, .accreditation-document p { margin: 0; }
+.accreditation-document .button { margin-top: 8px; }
+@media (max-width: 1450px) { .header-partner { display: none; } }
+@media (max-width: 1150px) {
+  .header { gap: 10px; }
+  .menu-button { display: flex; flex-direction: column; justify-content: center; align-items: center; gap: 4px; }
+  .header nav { display: none; position: absolute; top: calc(100% + 8px); right: 24px; width: min(320px, calc(100vw - 48px)); background: var(--card); border: 1px solid var(--outline); border-radius: 24px; padding: 12px; box-shadow: 0 6px 22px #0002; flex-direction: column; align-items: stretch; max-height: calc(100vh - 105px); overflow-y: auto; }
+  .header nav.open { display: flex; }
+}
+@media (max-width: 650px) { .accreditation-card { grid-template-columns: 1fr; } .accreditation-document .button, .accreditation-document .arrow-link { width: 100%; } }
